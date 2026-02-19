@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Devatha Digitals | Electronics Retail & Repair | Madanapalle</title>
+  <meta name="description" content="Devatha Digitals in Madanapalle — electronics retail and repair. TVs, mobiles, accessories, and fast service for repairs." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#101a33;
+      --muted:#a9b4d0;
+      --text:#eef2ff;
+      --brand:#7c3aed;
+      --brand2:#22c55e;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 500px at 20% 0%, rgba(124,58,237,.35), transparent 60%),
+                  radial-gradient(900px 400px at 80% 20%, rgba(34,197,94,.25), transparent 60%),
+                  var(--bg);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 18px;}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,16,32,.65);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, var(--brand), #4f46e5);
+      display:grid; place-items:center;
+      box-shadow: 0 10px 25px rgba(124,58,237,.35);
+      border: 1px solid rgba(255,255,255,.15);
+      font-weight:900;
+    }
+    .navlinks{display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end}
+    .navlinks a{
+      font-size:14px; color:var(--muted);
+      padding:8px 10px; border-radius:10px;
+      border:1px solid transparent;
+    }
+    .navlinks a:hover{color:var(--text); border-color: var(--border); background: rgba(255,255,255,.03);}
+    .cta{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px; border-radius:12px; font-weight:700; font-size:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      transition: transform .12s ease, background .12s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.06);}
+    .btn.primary{
+      border-color: rgba(124,58,237,.45);
+      background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(79,70,229,.9));
+      box-shadow: 0 18px 45px rgba(124,58,237,.25);
+    }
+    .btn.primary:hover{background: linear-gradient(135deg, rgba(124,58,237,1), rgba(79,70,229,1));}
+    .hero{
+      padding:54px 0 22px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .heroGrid{grid-template-columns: 1fr; }
+      .nav{flex-wrap:wrap}
+      .cta{width:100%; justify-content:space-between}
+    }
+    .headline{
+      font-size:44px; line-height:1.12; margin:8px 0 12px;
+      letter-spacing:-.6px;
+    }
+    @media (max-width: 520px){ .headline{font-size:34px;} }
+    .sub{
+      color:var(--muted);
+      font-size:16px;
+      max-width: 60ch;
+    }
+    .pillRow{display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 22px;}
+    .pill{
+      font-size:13px;
+      color: var(--text);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      padding:8px 10px;
+      border-radius:999px;
+    }
+    .card{
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(16,26,51,.95), rgba(16,26,51,.75));
+      border-radius:18px;
+      box-shadow: var(--shadow);
+    }
+    .heroCard{padding:18px;}
+    .heroCard h3{margin:0 0 6px; font-size:16px;}
+    .heroCard p{margin:0 0 10px; color:var(--muted); font-size:14px;}
+    .infoGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:14px;
+    }
+    @media (max-width: 520px){ .infoGrid{grid-template-columns: 1fr;} }
+    .info{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius:14px;
+      padding:12px;
+    }
+    .info b{display:block; margin-bottom:4px; font-size:13px;}
+    .info span{color:var(--muted); font-size:13px;}
+    section{padding:22px 0;}
+    .sectionTitle{
+      font-size:22px; margin:0 0 10px;
+      letter-spacing:-.2px;
+    }
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 900px){ .grid3{grid-template-columns:1fr;} }
+    .service{
+      padding:16px;
+    }
+    .service h4{margin:0 0 6px;}
+    .service p{margin:0; color:var(--muted); font-size:14px;}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:12px; font-weight:700;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      padding:6px 10px; border-radius:999px;
+      color: var(--text);
+      margin-bottom:10px;
+    }
+    .dot{width:8px; height:8px; border-radius:50%;}
+    .dot.purple{background: var(--brand);}
+    .dot.green{background: var(--brand2);}
+    .dot.blue{background: #60a5fa;}
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){ .twoCol{grid-template-columns:1fr;} }
+    .list{
+      margin:10px 0 0; padding-left:18px; color: var(--muted);
+    }
+    .list li{margin:6px 0;}
+    .contactWrap{padding:16px;}
+    .contactGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 700px){ .contactGrid{grid-template-columns:1fr;} }
+    label{display:block; font-size:13px; color:var(--muted); margin:0 0 6px;}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:110px; resize:vertical;}
+    .formRow{margin:10px 0;}
+    footer{
+      border-top:1px solid var(--border);
+      padding:18px 0 28px;
+      color: var(--muted);
+      font-size:13px;
+    }
+    .small{font-size:12px; color:var(--muted);}
+    .hl{
+      background: linear-gradient(90deg, rgba(124,58,237,.30), rgba(34,197,94,.18));
+      border:1px solid var(--border);
+      padding:2px 10px;
+      border-radius:999px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">DD</div>
+          <div>
+            <div>Devatha Digitals</div>
+            <div class="small">Electronics Retail & Repair • Madanapalle</div>
+          </div>
+        </div>
+
+        <nav class="navlinks" aria-label="Main navigation">
+          <a href="#services">Services</a>
+          <a href="#products">Products</a>
+          <a href="#why">Why Us</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="cta">
+          <a class="btn" href="#contact">Get Quote</a>
+          <!-- Replace phone number below -->
+          <a class="btn primary" href="tel:+91XXXXXXXXXX">Call Now</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container hero">
+      <div class="heroGrid">
+        <div>
+          <div class="pillRow">
+            <span class="pill">✅ Fast repairs</span>
+            <span class="pill">✅ Genuine parts (as available)</span>
+            <span class="pill">✅ Transparent pricing</span>
+            <span class="pill">✅ Home pickup (optional)</span>
+          </div>
+
+          <h1 class="headline">
+            Your local <span class="hl">Electronics Store</span> & <span class="hl">Repair Hub</span> in Madanapalle
+          </h1>
+          <p class="sub">
+            Devatha Digitals offers electronics sales and reliable repair services — TVs, mobiles, laptops,
+            accessories, and more. Walk in for quick diagnostics and honest service.
+          </p>
+
+          <div class="pillRow">
+            <!-- Replace WhatsApp number below -->
+            <a class="btn primary" href="https://wa.me/91XXXXXXXXXX?text=Hi%20Devatha%20Digitals%2C%20I%20need%20help%20with%20a%20repair%20%2F%20product%20enquiry." target="_blank" rel="noopener">
+              WhatsApp Now
+            </a>
+            <!-- Replace Google Maps link below -->
+            <a class="btn" href="https://maps.google.com/?q=Madanapalle" target="_blank" rel="noopener">Get Directions</a>
+            <a class="btn" href="#services">See Services</a>
+          </div>
+
+          <p class="small">Open hours, exact location, and phone can be updated in 2 minutes.</p>
+        </div>
+
+        <aside class="card heroCard" aria-label="Quick info">
+          <h3>Quick Info</h3>
+          <p>We handle both retail and service — one stop for buying, fixing, and upgrading.</p>
+
+          <div class="infoGrid">
+            <div class="info">
+              <b>Store Address</b>
+              <span>Replace with your full address, Madanapalle</span>
+            </div>
+            <div class="info">
+              <b>Working Hours</b>
+              <span>Mon–Sun: 9:30 AM – 9:00 PM (edit as needed)</span>
+            </div>
+            <div class="info">
+              <b>Phone</b>
+              <span>+91 XXXXXXXXXX</span>
+            </div>
+            <div class="info">
+              <b>WhatsApp</b>
+              <span>+91 XXXXXXXXXX</span>
+            </div>
+          </div>
+
+          <div style="margin-top:14px" class="info">
+            <b>Same-day service (when possible)</b>
+            <span>Quick checks and minor fixes can be done within hours depending on workload.</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="sectionTitle">Services</h2>
+
+        <div class="grid3">
+          <div class="card service">
+            <div class="badge"><span class="dot purple"></span> Repairs</div>
+            <h4>TV / LED / LCD Repair</h4>
+            <p>Backlight issues, display, sound, power problems, board-level checks.</p>
+          </div>
+
+          <div class="card service">
+            <div class="badge"><span class="dot green"></span> Mobile & Laptop</div>
+            <h4>Mobile & Laptop Service</h4>
+            <p>Battery, charging, screen replacement, software issues, basic upgrades.</p>
+          </div>
+
+          <div class="card service">
+            <div class="badge"><span class="dot blue"></span> Installation</div>
+            <h4>Setup & Installation</h4>
+            <p>New device setup, router/Wi-Fi help, accessories fitting, basic troubleshooting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <h2 class="sectionTitle">Products</h2>
+
+        <div class="twoCol">
+          <div class="card service">
+            <div class="badge"><span class="dot purple"></span> Retail</div>
+            <h4>Electronics & Accessories</h4>
+            <p>Pick what matches your budget — we’ll suggest the best value options.</p>
+            <ul class="list">
+              <li>LED / Smart TVs</li>
+              <li>Mobiles & basic phones (as available)</li>
+              <li>Chargers, cables, earphones, speakers</li>
+              <li>Power banks, adapters, batteries</li>
+            </ul>
+          </div>
+
+          <div class="card service">
+            <div class="badge"><span class="dot green"></span> Service</div>
+            <h4>Spare Parts</h4>
+            <p>Parts availability depends on model. We’ll confirm before any replacement.</p>
+            <ul class="list">
+              <li>TV backlight strips, power supply, boards</li>
+              <li>Mobile screens, batteries, charging ports</li>
+              <li>Laptop RAM/SSD upgrades (basic)</li>
+              <li>Remote controls & accessories</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="container">
+        <h2 class="sectionTitle">Why Devatha Digitals?</h2>
+
+        <div class="grid3">
+          <div class="card service">
+            <h4>Honest diagnosis</h4>
+            <p>You’ll get a clear explanation of the issue and cost before repair starts.</p>
+          </div>
+          <div class="card service">
+            <h4>Value-focused</h4>
+            <p>We’ll recommend repair vs replacement based on what’s best for you.</p>
+          </div>
+          <div class="card service">
+            <h4>Local support</h4>
+            <p>No running around — quick help in Madanapalle, with friendly service.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="sectionTitle">Contact</h2>
+
+        <div class="card contactWrap">
+          <div class="contactGrid">
+            <div>
+              <h3 style="margin:0 0 6px;">Get a repair quote</h3>
+              <p class="sub" style="margin:0 0 14px;">
+                Send your issue + model name. We’ll reply with estimated cost and time.
+              </p>
+
+              <!-- Replace numbers + links -->
+              <div class="pillRow">
+                <a class="btn primary" href="https://wa.me/91XXXXXXXXXX?text=Hi%20Devatha%20Digitals%2C%20I%20need%20a%20repair%20quote.%20My%20device%3A%20_____%20Issue%3A%20_____" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="btn" href="tel:+91XXXXXXXXXX">Call</a>
+                <a class="btn" href="mailto:devathadigitals@example.com">Email</a>
+              </div>
+
+              <div class="info" style="margin-top:12px;">
+                <b>Address</b>
+                <span>Replace with your shop address, Madanapalle, Andhra Pradesh</span>
+              </div>
+
+              <div class="info" style="margin-top:12px;">
+                <b>Google Maps</b>
+                <span><a class="btn" style="margin-top:10px; display:inline-flex;" href="https://maps.google.com/?q=Madanapalle" target="_blank" rel="noopener">Open Map</a></span>
+              </div>
+            </div>
+
+            <div>
+              <!-- Simple contact form that opens WhatsApp message (no backend needed) -->
+              <h3 style="margin:0 0 6px;">Quick message</h3>
+              <p class="small" style="margin:0 0 10px;">This button will open WhatsApp with your message.</p>
+
+              <div class="formRow">
+                <label for="name">Your Name</label>
+                <input id="name" placeholder="Your name" />
+              </div>
+
+              <div class="formRow">
+                <label for="phone">Your Phone</label>
+                <input id="phone" placeholder="+91 / UK number" />
+              </div>
+
+              <div class="formRow">
+                <label for="msg">Message</label>
+                <textarea id="msg" placeholder="Example: My Samsung TV is not turning on. Model: ____"></textarea>
+              </div>
+
+              <button class="btn primary" style="width:100%; cursor:pointer;" onclick="sendWhatsApp()">
+                Send on WhatsApp
+              </button>
+
+              <p class="small" style="margin:10px 0 0;">
+                Tip: If you want a proper form that stores messages, I can add a free backend using Google Forms / Firebase / or your hosting panel.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>© <span id="year"></span> Devatha Digitals • Madanapalle</div>
+          <div class="small">Made for retail + repair | Single-page site</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function sendWhatsApp(){
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const msg = document.getElementById("msg").value.trim();
+
+      const text =
+        `Hi Devatha Digitals,%0A` +
+        `Name: ${encodeURIComponent(name || "—")}%0A` +
+        `Phone: ${encodeURIComponent(phone || "—")}%0A` +
+        `Message: ${encodeURIComponent(msg || "—")}`;
+
+      // Replace WhatsApp number below
+      const waNumber = "91XXXXXXXXXX";
+      window.open(`https://wa.me/${waNumber}?text=${text}`, "_blank");
+    }
+  </script>
+</body>
+</html>
